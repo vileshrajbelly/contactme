@@ -1,72 +1,420 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KA-05-NG-1733</title>
-<style>
-  body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #FF416C, #FF4B2B);
-    background-repeat: no-repeat;
-    background-size: cover;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .card {
-    width: 300px;
-    background-color: #222;
-    color: #fff;
-    border-radius: 10px;
-    padding: 20px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-  }
-  
-  .card-header {
-    text-align: center;
-    font-size: 24px;
-    margin-bottom: 20px;
-  }
-  
-  .card-info {
-    margin-bottom: 10px;
-  }
-  
-  .card-info span {
-    font-weight: bold;
-  }
-  
-  .card-info a {
-    color: #fff;
-    text-decoration: none;
-  }
-
-  .alt {
-    font-size: smaller;
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Parking Contact Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 20px auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4fc3f7;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        .contact-section {
+            background: rgba(30, 30, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: #4fc3f7;
+        }
+        
+        .toggle-btn {
+            background: rgba(79, 195, 247, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: #4fc3f7;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-btn:hover {
+            background: rgba(79, 195, 247, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .contact-details {
+            display: none;
+            padding: 20px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .contact-details.show {
+            display: block;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            background: rgba(40, 40, 60, 0.6);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .detail-item:hover {
+            background: rgba(79, 195, 247, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(79, 195, 247, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: #4fc3f7;
+        }
+        
+        .detail-info {
+            flex: 1;
+        }
+        
+        .detail-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #4fc3f7;
+        }
+        
+        .detail-info p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .copy-btn {
+            background: rgba(79, 195, 247, 0.2);
+            border: none;
+            border-radius: 5px;
+            padding: 8px 15px;
+            color: #4fc3f7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(79, 195, 247, 0.4);
+        }
+        
+        .instructions {
+            background: rgba(30, 30, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .instructions h2 {
+            color: #4fc3f7;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background: rgba(79, 195, 247, 0.2);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            color: #4fc3f7;
+        }
+        
+        .step-text {
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 195, 247, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(79, 195, 247, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 195, 247, 0); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-icon {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="card">
-    <div class="card-header">Car KA05NG1733</div>
-    <div class="card-info">Contact when parked in wrong spot</div>
-    <div class="card-info">
-      <span>Name:</span> Vilesh
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-car-alt"></i> KA-05-NG-1733 Contact</h1>
+            <p class="subtitle">Click on the contact cards below to reveal driver details for reporting wrongly parked vehicles.</p>
+        </header>
+
+        <div class="instructions">
+            <h2><i class="fas fa-info-circle"></i> How to Use This Information</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        Click on the main driver details card to reveal contact information for the primary driver.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        If needed, click on the alternative contact card to see additional contact methods.
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        Report wrongly parked vehicles using these contact details only for official purposes.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <div class="section-title">
+                <h2>Primary Contsact Details</h2>
+                <button class="toggle-btn" onclick="toggleDetails('main-details')">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div id="main-details" class="contact-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h3>Name</h3>
+                        <p>Vilesh</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('Vilesh')">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h3>Primary Contact</h3>
+                        <p>+91 80734 76507</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('+91 80734 76507')">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button class="copy-btn" onclick="takeAction('+91 80734 76507')">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h3>Email Address</h3>
+                        <p>michael.anderson@email.com</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('michael.anderson@email.com')">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button class="copy-btn" onclick="takeAction('michael.anderson@email.com')">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <div class="section-title">
+                <h2>Alternative Contact Details</h2>
+                <button class="toggle-btn" onclick="toggleDetails('alt-details')">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+            <div id="alt-details" class="contact-details">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="detail-info">
+                        <h3>Alternative Number</h3>
+                        <p>+91 99803 24294</p>
+                    </div>
+                    <button class="copy-btn" onclick="copyToClipboard('+91 99803 24294')">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                    <button class="copy-btn" onclick="takeAction('+91 99803 24294')">
+                        <i class="fas fa-phone"></i>
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© | All rights reserved</p>
+        </div>
     </div>
-    <div class="card-info">
-      <span>Phone:</span> <a href="tel:+918073476507">8073476507</a>
-    </div>
-    <div class="card-info alt">
-        <span>ALT Phone:</span> <a href="tel:+919980324294">9980324294</a>
-      </div>
-    <div class="card-info alt">
-      <span>Email:</span> <a href="mailto:vileshrajbelly112@gmail.com">vileshrajbelly112@gmail.com</a>
-    </div>
-  </div>
+
+    <script>
+        function toggleDetails(id) {
+            const details = document.getElementById(id);
+            const btn = event.target.closest('.toggle-btn');
+            const icon = btn.querySelector('i');
+            
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                details.classList.add('show');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+        
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            // Show feedback
+            const originalText = event.target.innerHTML;
+            event.target.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => {
+                event.target.innerHTML = originalText;
+            }, 1000);
+        }
+        function takeAction(text) {
+            if (text.startsWith('+')) {
+                // It's a phone number
+                window.location.href = `tel:${text}`;
+            } else if (text.includes('@')) {
+                // It's an email address
+                window.location.href = `mailto:${text}`;
+            }
+        }
+        // Initialize with main details hidden
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainDetails = document.getElementById('main-details');
+            const altDetails = document.getElementById('alt-details');
+            
+            mainDetails.classList.remove('show');
+            altDetails.classList.remove('show');
+        });
+    </script>
 </body>
 </html>
