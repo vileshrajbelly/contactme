@@ -3,8 +3,8 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vehicle Parking Contact</title>
+  <meta licenseNo="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="pageTitle">Vehicle Parking Contact</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -247,7 +247,7 @@
   <div class="container">
 
     <header>
-      <h1><i class="fas fa-car"></i> KA-05-NG-1733 Contact</h1>
+      <h1><i id="vehicleIcon" class="fas fa-car"></i> <span id="vehicleName">KA-05-NG-1733</span> Contact</h1>
       <p class="subtitle">Click below to reveal contact details if this vehicle is parked incorrectly.</p>
     </header>
 
@@ -274,6 +274,76 @@
       </div>
     </div>
 
+<!-- EMERGENCY INFO -->
+    <div class="contact-section" id="emergencySection" style="display: none; border-left: 3px solid #ff6b6b;">
+
+      <div class="section-title">
+        <h2><i class="fas fa-exclamation-triangle"></i> Emergency Information</h2>
+        <button class="toggle-btn" onclick="toggleDetails('emergency-details',event)">
+          <i class="fas fa-chevron-down"></i>
+        </button>
+      </div>
+
+      <div id="emergency-details" class="contact-details">
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-droplet"></i>
+          </div>
+          <div class="detail-info">
+            <h3>Blood Group</h3>
+            <p id="bloodGroup">-</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-prescription-bottle"></i>
+          </div>
+          <div class="detail-info">
+            <h3>Allergies</h3>
+            <p id="allergies">-</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <div class="detail-info">
+            <h3>Medical Conditions</h3>
+            <p id="medicalConditions">-</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <div class="detail-info">
+            <h3>Emergency Contact Name</h3>
+            <p id="emergencyContactName">-</p>
+          </div>
+        </div>
+
+        <div class="detail-item">
+          <div class="detail-icon">
+            <i class="fas fa-mobile"></i>
+          </div>
+          <div class="detail-info">
+            <h3>Emergency Contact Phone</h3>
+            <p id="emergencyContactPhone">-</p>
+          </div>
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('emergencyContactPhone').textContent, event)">
+            <i class="fas fa-copy"></i>
+          </button>
+          <button class="copy-btn" onclick="window.location.href='tel:' + document.getElementById('emergencyContactPhone').textContent">
+            <i class="fas fa-phone"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
     <!-- PRIMARY -->
 
     <div class="contact-section">
@@ -294,10 +364,10 @@
 
           <div class="detail-info">
             <h3>Name</h3>
-            <p>Vilesh</p>
+            <p id="primaryName">Vilesh</p>
           </div>
 
-          <button class="copy-btn" onclick="copyToClipboard('Vilesh',event)">
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('primaryName').textContent, event)">
             <i class="fas fa-copy"></i>
           </button>
 
@@ -310,14 +380,14 @@
 
           <div class="detail-info">
             <h3>Phone</h3>
-            <p>+91 80734 76507</p>
+            <p id="primaryPhone">+91 80734 76507</p>
           </div>
 
-          <button class="copy-btn" onclick="copyToClipboard('+91 80734 76507',event)">
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('primaryPhone').textContent, event)">
             <i class="fas fa-copy"></i>
           </button>
 
-          <button class="copy-btn" onclick="window.location.href='tel:+91 80734 76507'">
+          <button class="copy-btn" onclick="window.location.href='tel:' + document.getElementById('primaryPhone').textContent">
             <i class="fas fa-phone"></i>
           </button>
         </div>
@@ -329,14 +399,14 @@
 
           <div class="detail-info">
             <h3>Email</h3>
-            <p>vileshrajbelly112@gmail.com</p>
+            <p id="primaryEmail">vileshrajbelly112@gmail.com</p>
           </div>
 
-          <button class="copy-btn" onclick="copyToClipboard('vileshrajbelly112@gmail.com',event)">
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('primaryEmail').textContent, event)">
             <i class="fas fa-copy"></i>
           </button>
 
-          <button class="copy-btn" onclick="window.location.href='mailto:vileshrajbelly112@gmail.com'">
+          <button class="copy-btn" onclick="window.location.href='mailto:' + document.getElementById('primaryEmail').textContent">
             <i class="fas fa-envelope"></i>
           </button>
         </div>
@@ -365,14 +435,14 @@
 
           <div class="detail-info">
             <h3>Alternative Number</h3>
-            <p>+91 99803 24294</p>
+            <p id="altPhone">+91 99803 24294</p>
           </div>
 
-          <button class="copy-btn" onclick="copyToClipboard('+91 99803 24294',event)">
+          <button class="copy-btn" onclick="copyToClipboard(document.getElementById('altPhone').textContent, event)">
             <i class="fas fa-copy"></i>
           </button>
 
-          <button class="copy-btn" onclick="window.location.href='tel:+91 99803 24294'">
+          <button class="copy-btn" onclick="window.location.href='tel:' + document.getElementById('altPhone').textContent">
             <i class="fas fa-phone"></i>
           </button>
 
@@ -381,6 +451,8 @@
       </div>
     </div>
 
+    
+
     <div class="footer">
       © All rights reserved
     </div>
@@ -388,6 +460,78 @@
   </div>
 
   <script>
+
+    // Vehicle Data Configuration
+    const vehicleData = {
+      beleno: {
+        licenseNo: "KA-05-NG-1733",
+        icon: "fa-car",
+        primaryName: "Vilesh",
+        primaryPhone: "+91 80734 76507",
+        primaryEmail: "vileshrajbelly112@gmail.com",
+        altPhone: "+91 99803 24294"
+      },
+      scrambler400x: {
+        licenseNo: "KA-05-QJ-0957",
+        icon: "fa-motorcycle",
+        primaryName: "Vilesh",
+        primaryPhone: "+91 80734 76507",
+        primaryEmail: "vileshrajbelly112@gmail.com",
+        altPhone: "+91 99803 24294",
+        incaseOfEmergency: {
+          bloodGroup: "O+",
+          allergies: "None",
+          medicalConditions: "None",
+          emergencyContact: {
+            name: "sadashiva (dad)",
+            phone: "+91 99803 24294"
+          }
+        }
+      }
+    };
+
+    // Get current vehicle from URL hash
+    function getCurrentVehicle() {
+      const hash = window.location.hash.slice(1) || 'scrambler400x'; // Default to scrambler400x if no hash
+      return hash.toLowerCase();
+    }
+
+    // Load vehicle data
+    function loadVehicleData() {
+      const currentVehicle = getCurrentVehicle();
+      const data = vehicleData[currentVehicle];
+
+      if (!data) {
+        // Fallback to first vehicle if not found
+        const firstVehicle = Object.keys(vehicleData)[0];
+        loadVehicleData.vehicle = vehicleData[firstVehicle];
+      } else {
+        loadVehicleData.vehicle = data;
+      }
+
+      // Update DOM elements
+      document.getElementById('pageTitle').textContent = data.licenseNo + " - Vehicle Contact";
+      document.getElementById('vehicleName').textContent = data.licenseNo;
+      document.getElementById('vehicleIcon').className = `fas ${data.icon}`;
+
+      document.getElementById('primaryName').textContent = data.primaryName;
+      document.getElementById('primaryPhone').textContent = data.primaryPhone;
+      document.getElementById('primaryEmail').textContent = data.primaryEmail;
+      document.getElementById('altPhone').textContent = data.altPhone;
+
+      // Handle Emergency Information
+      const emergencySection = document.getElementById('emergencySection');
+      if (data.incaseOfEmergency) {
+        emergencySection.style.display = 'block';
+        document.getElementById('bloodGroup').textContent = data.incaseOfEmergency.bloodGroup || '-';
+        document.getElementById('allergies').textContent = data.incaseOfEmergency.allergies || '-';
+        document.getElementById('medicalConditions').textContent = data.incaseOfEmergency.medicalConditions || '-';
+        document.getElementById('emergencyContactName').textContent = data.incaseOfEmergency.emergencyContact.name || '-';
+        document.getElementById('emergencyContactPhone').textContent = data.incaseOfEmergency.emergencyContact.phone || '-';
+      } else {
+        emergencySection.style.display = 'none';
+      }
+    }
 
     function toggleDetails(id, event) {
 
@@ -419,6 +563,12 @@
       }, 1000)
 
     }
+
+    // Load vehicle data when page loads
+    window.addEventListener('DOMContentLoaded', loadVehicleData);
+    
+    // Update when hash changes
+    window.addEventListener('hashchange', loadVehicleData);
 
   </script>
 
